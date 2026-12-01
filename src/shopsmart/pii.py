@@ -11,6 +11,18 @@ def build_known_names(customers_db: dict) -> tuple[set, set, set]:
     return full_names, first_names, last_names
 
 
+def identify_customer(text: str, customers_db: dict) -> str | None:
+    """Find the customer who wrote a free-text ticket: email match first, then full name."""
+    lowered = text.lower()
+    for customer_id, customer in customers_db.items():
+        if customer["email"].lower() in lowered:
+            return customer_id
+    for customer_id, customer in customers_db.items():
+        if customer["name"] in text:
+            return customer_id
+    return None
+
+
 def redact_pii(
     text: str,
     customer_id: str | None,

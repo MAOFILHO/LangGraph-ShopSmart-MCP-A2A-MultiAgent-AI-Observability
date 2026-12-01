@@ -5,7 +5,6 @@ import time
 import uuid
 
 import streamlit as st
-from langchain_core.messages import HumanMessage
 from langgraph.types import Command
 
 
@@ -168,36 +167,23 @@ with tab_chat:
             with st.spinner("Processing your request..."):
                 graph, memory, store, data, known_names, lf_handler = st.session_state.system
 
-                from shopsmart.pii import redact_pii
-                redacted_text, pii_mapping = redact_pii(
-                    prompt, None, data["customers_db"], known_names
-                )
+                from shopsmart.graph import process_ticket
+                from shopsmart.pii import identify_customer
 
                 ticket_id = f"ST-{uuid.uuid4().hex[:6].upper()}"
-
-                initial_state = {
-                    "messages": [HumanMessage(content=redacted_text)],
+                ticket = {
                     "ticket_id": ticket_id,
-                    "customer_id": "CUST-0001",
-                    "customer_tier": "bronze",
-                    "ticket_text": prompt,
-                    "redacted_text": redacted_text,
-                    "category": "",
-                    "priority": "",
-                    "classification_confidence": 0.0,
-                    "specialist_response": "",
-                    "needs_escalation": False,
-                    "human_notes": "",
-                    "final_response": "",
-                    "tools_used": [],
-                    "pii_mapping": pii_mapping,
+                    "customer_id": identify_customer(prompt, data["customers_db"]) or "unknown",
+                    "text": prompt,
                 }
-
-                config = {"configurable": {"thread_id": st.session_state.thread_id}}
 
                 start = time.time()
                 try:
-                    result = graph.invoke(initial_state, config)
+                    result, _ = process_ticket(
+                        ticket, graph, data, known_names,
+                        thread_id=st.session_state.thread_id,
+                        langfuse_handler=lf_handler,
+                    )
                     latency = time.time() - start
 
                     response = result.get("final_response", "No response generated.")

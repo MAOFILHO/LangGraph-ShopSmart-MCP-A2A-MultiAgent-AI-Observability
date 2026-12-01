@@ -25,3 +25,5 @@ build/
 
 # Generated charts
 *.png
+# README screenshots are committed, not generated
+!docs/screenshots/*.png

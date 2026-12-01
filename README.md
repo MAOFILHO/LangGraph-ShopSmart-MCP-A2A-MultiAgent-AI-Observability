@@ -243,11 +243,8 @@ MCP (Model Context Protocol) is the **standard** for tool access in this project
 - **LangSmith API key** (required — observability)
 - **Langfuse API keys** (required — observability)
 
-<img width="901" height="77" alt="Screenshot 2026-06-19 at 11 48 46 PM" src="https://github.com/user-attachments/assets/0984914a-2ffd-4fbb-85c5-e39e528cd696" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="820" height="406" alt="Screenshot 2026-06-19 at 11 07 23 PM" src="https://github.com/user-attachments/assets/cfaaf2f4-23cb-4ea9-ba86-5414b05a92fa" />
+![make setup: creates .venv with Python 3.12 and installs dependencies](docs/screenshots/cli-01-make-setup.png)
+*make setup: creates .venv with Python 3.12 and installs dependencies*
 
 
 ## Quick Start
@@ -281,35 +278,20 @@ make diagram
 # Output: docs/graph_diagram.md (Mermaid) + docs/graph_diagram.png (image)
 ```
 
-<img width="1040" height="378" alt="Screenshot 2026-06-19 at 11 53 06 PM" src="https://github.com/user-attachments/assets/775f44f6-076d-472c-9289-ad0fff04520a" />
+![make smoke: offline smoke, PII and tool tests](docs/screenshots/cli-02-make-smoke.png)
+*make smoke: offline smoke, PII and tool tests*
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="901" height="77" alt="Screenshot 2026-06-19 at 11 48 46 PM" src="https://github.com/user-attachments/assets/67256e89-2bcc-4560-8bc0-d75ffe6b1d7a" />
+![make test: full suite, 48 passed](docs/screenshots/cli-03-make-test.png)
+*make test: full suite, 48 passed*
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1079" height="645" alt="Screenshot 2026-06-19 at 8 09 29 PM" src="https://github.com/user-attachments/assets/8aa778fb-acd1-4c89-8264-9e64d317084d" />
+![make run: one ticket processed end to end via CLI](docs/screenshots/cli-04-make-run.png)
+*make run: one ticket processed end to end via CLI*
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1079" height="648" alt="Screenshot 2026-06-19 at 8 10 10 PM" src="https://github.com/user-attachments/assets/edc72c92-6506-4163-91ed-3db6595506ff" />
+![make diagram: regenerates the graph diagram](docs/screenshots/cli-06-make-diagram.png)
+*make diagram: regenerates the graph diagram*
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1066" height="642" alt="Screenshot 2026-06-19 at 8 22 30 PM" src="https://github.com/user-attachments/assets/84df3f8f-b9aa-4722-ae07-c89f55bf3eb2" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1069" height="636" alt="Screenshot 2026-06-19 at 8 23 18 PM" src="https://github.com/user-attachments/assets/90f93db5-b757-45ad-a1e6-569766b2f1c0" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1072" height="718" alt="Screenshot 2026-06-19 at 11 32 02 PM" src="https://github.com/user-attachments/assets/356d1f55-6f54-4b9e-81c3-c04ddd4a8184" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1078" height="438" alt="Screenshot 2026-06-19 at 8 24 55 PM" src="https://github.com/user-attachments/assets/8166f0bd-94d0-4831-af79-8075e4ec79e1" />
+![Auto-generated LangGraph diagram (docs/graph_diagram.png)](docs/screenshots/graph-diagram.png)
+*Auto-generated LangGraph diagram (docs/graph_diagram.png)*
 
 
 ## Cleanup & Reinstall
@@ -325,7 +307,8 @@ make clean
 # Option 2: Full cleanup (removes .venv for fresh reinstall)
 make cleanup
 ```
-<img width="1051" height="252" alt="Screenshot 2026-06-19 at 7 31 02 PM" src="https://github.com/user-attachments/assets/1684270f-c5ac-44dd-b65d-2ae02e37ffb3" />
+![make clean: removes caches and build artifacts](docs/screenshots/cli-07-make-clean.png)
+*make clean: removes caches and build artifacts*
 
 After `make cleanup`, reinstall with:
 
@@ -362,6 +345,7 @@ shopsmart-support/
 ├── tests/                  # Test suite (smoke, tools, PII, RAG, routing, HITL, memory, MCP)
 ├── scripts/                # setup.sh, smoke_test.sh
 ├── docs/                   # Architecture diagram, auto-generated graph, metrics reference
+│   └── screenshots/        # README screenshots (committed, not generated)
 ├── streamlit_app.py        # Streamlit web application
 ├── Makefile                # Build commands
 └── pyproject.toml          # Dependencies
@@ -402,11 +386,11 @@ shopsmart-support/
 | **Category Distribution** | Breakdown of tickets by category | — |
 | **Priority Distribution** | Breakdown of tickets by priority level | — |
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1071" height="596" alt="Screenshot 2026-06-19 at 7 07 22 PM" src="https://github.com/user-attachments/assets/6459d110-34c4-4d7f-ada3-8ff5640d87d6" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
+![Dashboard: system metrics and category distribution](docs/screenshots/app-05-dashboard-metrics.png)
+*Dashboard: system metrics and category distribution*
+
+![Dashboard: latency over time and system architecture](docs/screenshots/app-06-dashboard-latency.png)
+*Dashboard: latency over time and system architecture*
 
 ### Observability Metrics (LangSmith + Langfuse)
 
@@ -418,43 +402,26 @@ shopsmart-support/
 | **Custom Scores** | Both | Routing accuracy score per classification |
 | **Error Rate** | Both | Failed LLM calls or tool errors |
 
-<img width="1165" height="651" alt="Screenshot 2026-06-19 at 6 38 04 PM" src="https://github.com/user-attachments/assets/e0a93de3-3dbc-44db-b466-6a816df2b0d0" />
+![Observability tab: LangSmith and Langfuse configuration](docs/screenshots/app-07-observability.png)
+*Observability tab: LangSmith and Langfuse configuration*
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1429" height="742" alt="Screenshot 2026-06-19 at 6 38 47 PM" src="https://github.com/user-attachments/assets/3af305a1-a589-45b0-b770-a3681f2673d8" />
+![LangSmith project overview: trace count, latency, cost, model and tool usage](docs/screenshots/obs-01-langsmith-overview.png)
+*LangSmith project overview: trace count, latency, cost, model and tool usage*
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1422" height="701" alt="Screenshot 2026-06-19 at 6 39 00 PM" src="https://github.com/user-attachments/assets/ef38336c-3316-41a6-b670-e0e43b4e3dbf" />
+![LangSmith traces: one root trace per ticket with category and latency](docs/screenshots/obs-02-langsmith-traces.png)
+*LangSmith traces: one root trace per ticket with category and latency*
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="950" height="693" alt="Screenshot 2026-06-19 at 6 39 45 PM" src="https://github.com/user-attachments/assets/bb408ed2-f93d-40c3-8e7c-cf773b77f3e1" />
+![LangSmith trace detail: supervisor, returns specialist and tool calls on PII-redacted input](docs/screenshots/obs-03-langsmith-trace-detail.png)
+*LangSmith trace detail: supervisor, returns specialist and tool calls on PII-redacted input*
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1435" height="665" alt="Screenshot 2026-06-19 at 6 41 02 PM" src="https://github.com/user-attachments/assets/d23a6f56-91c1-4602-9b3c-9119b9866d22" />
+![Langfuse home: traces, model cost and token usage](docs/screenshots/obs-04-langfuse-home.png)
+*Langfuse home: traces, model cost and token usage*
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="859" height="665" alt="Screenshot 2026-06-19 at 6 41 48 PM" src="https://github.com/user-attachments/assets/92bb67f6-93e1-4ac3-9c26-37d6659bb2cf" />
+![Langfuse traces list](docs/screenshots/obs-05-langfuse-traces.png)
+*Langfuse traces list*
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="859" height="666" alt="Screenshot 2026-06-19 at 6 41 18 PM" src="https://github.com/user-attachments/assets/ebdb165a-a899-4063-96a8-a0b177fb7420" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1116" height="519" alt="610518677-972a645c-a044-450c-a339-7fdabb6f0d95" src="https://github.com/user-attachments/assets/f685687c-4a12-44b6-98ff-d5a1adaefb40" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1116" height="553" alt="610518669-09812a34-a64f-4a55-8f08-47d83c96cd02" src="https://github.com/user-attachments/assets/70940608-363c-4ca1-bda2-a0e727e145d4" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1116" height="549" alt="610518649-0276472a-8b0c-45f0-8764-5968c73a92aa" src="https://github.com/user-attachments/assets/4c8a2e9f-ef91-429f-b762-9359fca791d4" />
+![Langfuse trace detail: web app returns ticket, node tree with per-call latency and cost](docs/screenshots/obs-06-langfuse-trace-detail.png)
+*Langfuse trace detail: web app returns ticket, node tree with per-call latency and cost*
 
 
 ## Benchmark Baselines
@@ -478,36 +445,25 @@ make metrics    # Print system summary to stdout
 make test       # Run full test suite (includes routing accuracy)
 make smoke      # Quick validation (no API key required for offline tests)
 ```
-<img width="1046" height="416" alt="Screenshot 2026-06-19 at 11 39 37 PM" src="https://github.com/user-attachments/assets/7a17afb3-4e9a-4fd2-8bcd-882bea056429" />
+![make metrics: system summary](docs/screenshots/cli-05-make-metrics.png)
+*make metrics: system summary*
 
 
 ## ShopSmart Web Application (screenshots)
 
-<img width="1436" height="743" alt="Screenshot 2026-06-19 at 6 26 10 PM" src="https://github.com/user-attachments/assets/d2b6b69c-65a6-4e25-a90f-9b06f0041250" />
+All README screenshots are stored in the repo under [`docs/screenshots/`](docs/screenshots/).
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1430" height="746" alt="Screenshot 2026-06-19 at 6 32 18 PM" src="https://github.com/user-attachments/assets/aa56d5eb-e144-4e25-9b12-ca1b0dd5eb66" />
+![Chat: order status answered by the quick-answer path](docs/screenshots/app-01-chat-order-status.png)
+*Chat: order status answered by the quick-answer path*
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1428" height="744" alt="Screenshot 2026-06-19 at 6 36 11 PM" src="https://github.com/user-attachments/assets/5b751aa1-3413-49d5-9feb-6c9eb8849f33" />
+![Chat: returns request handled by the returns specialist with RAG policy lookup](docs/screenshots/app-02-chat-returns.png)
+*Chat: returns request handled by the returns specialist with RAG policy lookup*
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1430" height="748" alt="Screenshot 2026-06-19 at 6 36 32 PM" src="https://github.com/user-attachments/assets/18e6358a-8382-4bd4-85ba-0b7911b2241b" />
+![Chat: double charge with a legal threat escalated to a manager (HITL)](docs/screenshots/app-03-chat-escalation.png)
+*Chat: double charge with a legal threat escalated to a manager (HITL)*
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1098" height="659" alt="Screenshot 2026-06-19 at 7 06 19 PM" src="https://github.com/user-attachments/assets/3707d529-f545-4d91-af1a-dfc50c13ab56" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1083" height="630" alt="Screenshot 2026-06-19 at 7 04 34 PM" src="https://github.com/user-attachments/assets/247dd5ea-0d83-421c-b7af-aedb11d4d20e" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1064" height="627" alt="Screenshot 2026-06-19 at 11 45 31 PM" src="https://github.com/user-attachments/assets/e2d3e12f-9c77-4fc5-b57c-ae904cff81b0" />
+![Manager Review: escalation queue with approve, modify, reject](docs/screenshots/app-04-manager-review.png)
+*Manager Review: escalation queue with approve, modify, reject*
 
 
 ## Troubleshooting
@@ -525,7 +481,6 @@ cat .env | grep OPENAI_API_KEY
 
 Your OpenAI API key has no credits or billing is not enabled. Go to [platform.openai.com/settings/organization/billing](https://platform.openai.com/settings/organization/billing) and add a payment method or purchase credits. The full test suite costs under $0.50.
 
-<img width="1087" height="448" alt="Screenshot 2026-06-19 at 6 11 50 PM" src="https://github.com/user-attachments/assets/c8aa5a88-56d0-4309-838a-d5e04cff7b69" />
 
 
 ### ImportError: `create_tool_calling_agent` or `create_react_agent`
@@ -580,7 +535,8 @@ This project requires **Python 3.12** (tested on 3.12.10). The setup script enfo
 brew install python@3.12     # Homebrew
 pyenv install 3.12.10        # pyenv
 ```
-<img width="901" height="77" alt="Screenshot 2026-06-19 at 11 48 46 PM" src="https://github.com/user-attachments/assets/23e1b659-1335-4af8-a608-95c11526cc9d" />
+![make setup: creates .venv with Python 3.12 and installs dependencies](docs/screenshots/cli-01-make-setup.png)
+*make setup: creates .venv with Python 3.12 and installs dependencies*
 
 If you see syntax errors related to `str | None` or `dict[str, list]`, your Python version is too old. Check with `python3.12 --version`.
 

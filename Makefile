@@ -10,7 +10,7 @@ test:
 	python -m pytest tests/ -v --tb=short
 
 test-offline:
-	python -m pytest tests/test_smoke.py tests/test_pii.py tests/test_tools.py -v
+	python -m pytest tests/test_smoke.py tests/test_pii.py tests/test_tools.py tests/test_chat_app.py -v
 
 run:
 	python -m shopsmart.graph
