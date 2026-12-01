@@ -1,6 +1,6 @@
 """PII redaction and restoration tests."""
 
-from shopsmart.pii import build_known_names, redact_pii, restore_pii
+from shopsmart.pii import build_known_names, identify_customer, redact_pii, restore_pii
 
 
 def test_email_redaction(customers_db, known_names):
@@ -58,3 +58,23 @@ def test_build_known_names(customers_db):
     assert len(full) > 0
     assert len(first) > 0
     assert len(last) > 0
+
+
+def test_identify_customer_by_email(customers_db):
+    text = "Hi, I'm James Taylor. My email is james.t@email.com. When will order ORD-00026 arrive?"
+    assert identify_customer(text, customers_db) == "CUST-0009"
+
+
+def test_identify_customer_by_name_when_no_email(customers_db):
+    text = "Hi, I'm David Martinez. My order arrived damaged."
+    assert identify_customer(text, customers_db) == "CUST-0007"
+
+
+def test_identify_customer_email_wins_over_name(customers_db):
+    text = "I'm writing for John Smith. My email is sarah.j@email.com."
+    assert identify_customer(text, customers_db) == "CUST-0002"
+
+
+def test_identify_customer_unknown(customers_db):
+    text = "Hi, I'm Pat Doe. My email is pat@example.com."
+    assert identify_customer(text, customers_db) is None
